@@ -1,0 +1,56 @@
+# Krangkang UI Wireframe Protocol (v0.1)
+
+Output ONLY valid JSON matching the Krangkang schema. Do NOT write CSS, HTML, or lorem ipsum filler; empty props auto-greek into skeleton placeholders.
+
+## Root Structure
+```json
+{
+  "view": "Screen Name",
+  "layout": "Page | Sidebar | Navbar | Blank",
+  "nodes": []
+}
+```
+- `layout: "Sidebar"` or `"Navbar"` auto-wraps `nodes` in an app shell unless declared explicitly in `nodes`.
+
+## 16 Primitives
+Layout:
+- `Page`: `{ "type": "Page", "title": "...", "children": [] }`
+- `Grid`: `{ "type": "Grid", "cols": 3, "gap": "md", "repeat": 3, "child": {...} }` (or `"children": []`)
+- `Stack`: `{ "type": "Stack", "direction": "horizontal|vertical", "gap": "sm|md|lg", "children": [] }`
+- `Sidebar`: `{ "type": "Sidebar", "title": "App", "items": ["Home", "Users"], "children": [] }`
+- `Modal`: `{ "type": "Modal", "id": "m1", "open": false, "title": "Confirm", "children": [] }`
+
+Navigation:
+- `Navbar`: `{ "type": "Navbar", "brand": "App", "items": ["Docs", "Pricing"], "actions": [{"type":"Button","label":"Login"}] }`
+- `Tabs`: `{ "type": "Tabs", "id": "t1", "active": 0, "items": ["Overview", "Settings"], "children": [panel1, panel2] }`
+- `Breadcrumb`: `{ "type": "Breadcrumb", "items": ["Home", "Orders", "Detail"] }`
+
+Content & Data:
+- `Card`: `{ "type": "Card", "title": "Revenue", "metric": true, "value": "$12.4k", "delta": "+8%" }` (or `"children": []`)
+- `Table`: `{ "type": "Table", "cols": ["Name", "Status", "Action"], "rows": 5 }`
+- `List`: `{ "type": "List", "title": "Recent", "rows": 4 }` (or `"items": [...]`)
+- `ChartPlaceholder`: `{ "type": "ChartPlaceholder", "title": "Sales", "variant": "bar|line|pie", "height": 180 }`
+- `MediaPlaceholder`: `{ "type": "MediaPlaceholder", "aspect": "16/9", "label": "Hero" }`
+
+Input & Action:
+- `Form`: `{ "type": "Form", "title": "Create Item", "children": [] }`
+- `Input`: `{ "type": "Input", "label": "Email", "inputType": "text|email|password|select|textarea|checkbox", "placeholder": "...", "options": ["A", "B"] }`
+- `Button`: `{ "type": "Button", "label": "Save", "variant": "primary|secondary|ghost", "targetId": "m1" }`
+
+## Shorthands & Interactivity
+- Use `"repeat": N` with `"child": {...}` inside `Grid` or `Stack` to avoid repeating nodes.
+- Use `"rows": N` on `Table`/`List` to auto-generate mock rows.
+- Set `"targetId"` on `Button` matching a `Modal` `"id"` to toggle it interactively.
+
+## Example
+```json
+{
+  "view": "Dashboard",
+  "layout": "Sidebar",
+  "nodes": [
+    { "type": "Breadcrumb", "items": ["App", "Dashboard"] },
+    { "type": "Grid", "cols": 3, "repeat": 3, "child": { "type": "Card", "metric": true } },
+    { "type": "Table", "cols": ["Nama", "Status", "Aksi"], "rows": 5 }
+  ]
+}
+```
