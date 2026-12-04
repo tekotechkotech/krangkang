@@ -1,0 +1,29 @@
+{
+  "name": "@krangkang/core",
+  "version": "0.1.0",
+  "description": "Zero-dependency Web Components wireframe renderer, shorthand parser, auto-greeking engine, and HTML/Tailwind exporter",
+  "type": "module",
+  "main": "./dist/krangkang.umd.cjs",
+  "module": "./dist/krangkang.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/krangkang.es.js",
+      "require": "./dist/krangkang.umd.cjs"
+    },
+    "./exporter": {
+      "types": "./dist/exporter/index.d.ts",
+      "import": "./dist/exporter.es.js",
+      "require": "./dist/exporter.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build && vite build --config vite.cdn.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  }
+}
