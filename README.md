@@ -58,4 +58,4 @@ pnpm build
 pnpm dev
 ```
 
-Lihat rencana arsitektur lengkap dan target eksekusi pada [ROADMAP.md](./ROADMAP.md).
+Lihat dokumentasi lengkap API, referensi 16 primitif, dan contoh integrasi pada [docs/USAGE.md](./docs/USAGE.md), serta rencana arsitektur pada [ROADMAP.md](./ROADMAP.md).
