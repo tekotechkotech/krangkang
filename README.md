@@ -2,13 +2,60 @@
 
 Library wireframe UI berbasis arsitektur dua lapis (**Token-Efficient JSON/DSL** + **Framework-Agnostic Web Components Renderer**) yang dirancang agar AI dapat memvisualisasikan purwarupa desain dengan cepat, hemat token, dan akurat sebelum tahap implementasi kode produksi.
 
-## Arsitektur Singkat
+## Struktur Workspace
 
-1. **The AI Protocol (JSON + Shorthand Props):** Skema JSON ringkas dengan 12–15 primitif inti (`Page`, `Grid`, `Stack`, `Sidebar`, `Modal`, `Navbar`, `Tabs`, `Breadcrumb`, `Card`, `Table`, `List`, `ChartPlaceholder`, `MediaPlaceholder`, `Form`, `Input`, `Button`) serta properti shorthand seperti `"repeat"` dan `"rows"`.
-2. **Core Engine (Web Components):** Renderer berbasis `<krangkang-renderer>` yang *framework-agnostic* (Laravel/Blade, Next.js, Vue, HTML statis) dengan *auto-greeking*, tema ganda (`wireframe` & `sketch`), dan interaksi state ringan (`targetId`).
-3. **AI Integration Layer:** `llms.txt` (< 1.000 token), validasi Zod/JSON Schema, serta *error-resilient parser* untuk komponen tak dikenal.
-4. **Tooling & Ekosistem:** Live Playground (*split-screen* + *Export to HTML/Tailwind*) dan MCP Server (`render_wireframe(json)`).
+- `packages/core` (`@krangkang/core`): Zero-dependency `<krangkang-renderer>` Web Component, shorthand parser (`repeat`, `rows`), auto-greeking engine, dual themes (`wireframe` & `sketch`), dan exporter HTML/Tailwind (`@krangkang/core/exporter`).
+- `packages/schema` (`@krangkang/schema`): Unified Zod schema, JSON Schema generator untuk *Structured Outputs* (OpenAI, Anthropic, Gemini), serta `llms.txt` (< 1.000 token).
+- `apps/playground` (`@krangkang/playground`): Live Playground *split-screen* dengan preview interaktif, switcher tema, dan Copy/Download Export HTML + Tailwind.
 
-## Roadmap
+## Quick Start
 
-Lihat rencana arsitektur lengkap dan target eksekusi MVP 2 minggu pada [ROADMAP.md](./ROADMAP.md).
+### 1. HTML Statis / Laravel Blade (via `<script>` / CDN)
+```html
+<script type="module" src="https://unpkg.com/@krangkang/core/dist/krangkang.es.js"></script>
+
+<krangkang-renderer theme="sketch">
+  <script type="application/json">
+    {
+      "view": "Dashboard",
+      "layout": "Sidebar",
+      "nodes": [
+        { "type": "Grid", "cols": 3, "repeat": 3, "child": { "type": "Card", "metric": true } },
+        { "type": "Table", "cols": ["Nama", "Status", "Aksi"], "rows": 5 }
+      ]
+    }
+  </script>
+</krangkang-renderer>
+```
+
+### 2. JavaScript / Next.js / Vue
+```ts
+import '@krangkang/core';
+import { exportToHtmlTailwind } from '@krangkang/core/exporter';
+
+const el = document.querySelector('krangkang-renderer');
+el.spec = {
+  view: 'Users',
+  layout: 'Page',
+  nodes: [{ type: 'Table', cols: ['Name', 'Role'], rows: 4 }],
+};
+
+const html = exportToHtmlTailwind(el.spec, { standalone: true });
+```
+
+### 3. Validasi AI Structured Outputs (`@krangkang/schema`)
+```ts
+import { krangkangDocumentSchema, getKrangkangJsonSchema } from '@krangkang/schema';
+```
+
+## Pengembangan Lokal
+
+```bash
+pnpm install
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm dev
+```
+
+Lihat rencana arsitektur lengkap dan target eksekusi pada [ROADMAP.md](./ROADMAP.md).

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Krangkang — Live Wireframe Playground</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="pg-topbar">
+        <div class="pg-brand">
+          <strong>Krangkang</strong>
+          <span class="pg-tag">v0.1 Playground</span>
+        </div>
+
+        <div class="pg-controls">
+          <label class="pg-control">
+            <span>Preset</span>
+            <select id="preset-select"></select>
+          </label>
+
+          <label class="pg-control">
+            <span>Theme</span>
+            <select id="theme-select">
+              <option value="wireframe">wireframe</option>
+              <option value="sketch">sketch</option>
+            </select>
+          </label>
+
+          <div class="pg-tabs" role="tablist">
+            <button type="button" class="pg-tab is-active" data-right-tab="preview">Preview</button>
+            <button type="button" class="pg-tab" data-right-tab="export">HTML / Tailwind</button>
+            <button type="button" class="pg-tab" data-right-tab="llms">llms.txt</button>
+          </div>
+
+          <button type="button" id="copy-export-btn" class="pg-btn">Copy Export</button>
+          <button type="button" id="download-export-btn" class="pg-btn pg-btn--primary">Download .html</button>
+        </div>
+      </header>
+
+      <main class="pg-split">
+        <section class="pg-pane pg-pane--left">
+          <div class="pg-pane-head">
+            <span>Krangkang JSON Spec</span>
+            <span id="status-badge" class="pg-status">Ready</span>
+          </div>
+          <textarea id="json-editor" spellcheck="false" aria-label="Krangkang JSON Editor"></textarea>
+          <div id="warnings-bar" class="pg-warnings" hidden></div>
+        </section>
+
+        <section class="pg-pane pg-pane--right">
+          <div class="pg-pane-head">
+            <span id="right-pane-title">Live Web Component Preview</span>
+            <span class="pg-hint">Interactive: klik Button / Tabs / Modal</span>
+          </div>
+
+          <div id="preview-panel" class="pg-panel pg-panel--preview">
+            <krangkang-renderer id="renderer" theme="wireframe"></krangkang-renderer>
+          </div>
+
+          <div id="export-panel" class="pg-panel" hidden>
+            <pre id="export-code" class="pg-code"></pre>
+          </div>
+
+          <div id="llms-panel" class="pg-panel" hidden>
+            <pre id="llms-code" class="pg-code"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
